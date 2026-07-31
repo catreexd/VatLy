@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHM Video Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Tracking Dao động điều hòa</h1>
+</header>
+
+<main>
+
+    <!-- Upload -->
+    <section class="panel">
+
+        <div class="row">
+
+            <label class="uploadLabel">
+                <strong>1. Tải video (.mp4):</strong>
+                <input
+                    type="file"
+                    id="videoInput"
+                    accept="video/mp4,video/*">
+            </label>
+
+            <button id="resetBtn" class="danger">
+                Xóa & Làm lại
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Controls -->
+    <section class="panel">
+
+        <div class="controls">
+
+            <button id="originBtn">
+                2. Đặt Gốc Tọa Độ (O)
+            </button>
+
+            <button id="scaleBtn">
+                3. Đặt Thước Chuẩn
+            </button>
+
+            <button id="trackingBtn" class="primary">
+                4. Tracking (Bấm chọn vật)
+            </button>
+
+        </div>
+
+        <div class="graphSelect">
+
+            <select id="graphType">
+
+                <option value="y">
+                    Hiển thị Đồ thị Y-T (Phương thẳng đứng)
+                </option>
+
+                <option value="x">
+                    Hiển thị Đồ thị X-T (Phương ngang)
+                </option>
+
+                <option value="distance">
+                    Hiển thị Đồ thị Quãng đường
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+    <!-- Status -->
+    <p id="status" class="status">
+        Chưa tải video.
+    </p>
+
+    <!-- Video -->
+    <section class="videoSection">
+
+        <div class="videoWrapper">
+
+            <video
+                id="video"
+                preload="metadata"
+                controls>
+            </video>
+
+            <canvas id="overlay"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- Playback Controls -->
+    <section class="panel">
+
+        <div class="playback">
+
+            <button id="prevFrame">
+                ◀ Frame
+            </button>
+
+            <button id="playPause">
+                ▶ Play
+            </button>
+
+            <button id="nextFrame">
+                Frame ▶
+            </button>
+
+            <span id="frameInfo">
+                Frame: 0
+            </span>
+
+            <span id="timeInfo">
+                Time: 0.000 s
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- Graph -->
+    <section class="panel">
+
+        <canvas id="graphCanvas"></canvas>
+
+    </section>
+
+    <!-- Data -->
+    <section class="panel">
+
+        <h2>Tracking Data</h2>
+
+        <div class="tableContainer">
+
+            <table id="dataTable">
+
+                <thead>
+
+                <tr>
+
+                    <th>Frame</th>
+                    <th>Time (s)</th>
+                    <th>X</th>
+                    <th>Y</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>
+        Physics Video Tracker
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
