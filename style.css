@@ -1,0 +1,265 @@
+/* ---------- Global ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#eceff3;
+    color:#222;
+    line-height:1.5;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+}
+
+header h1{
+    font-size:2rem;
+    color:#1b1b1b;
+}
+
+/* ---------- Main ---------- */
+
+main{
+    width:min(1200px,95%);
+    margin:auto;
+}
+
+/* ---------- Panels ---------- */
+
+.panel{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+/* ---------- Rows ---------- */
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.graphSelect{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+}
+
+/* ---------- Buttons ---------- */
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+button:active{
+    transform:translateY(0);
+}
+
+.primary{
+    background:#1976d2;
+    color:white;
+}
+
+.primary:hover{
+    background:#1565c0;
+}
+
+.danger{
+    background:#e53935;
+    color:white;
+}
+
+.danger:hover{
+    background:#c62828;
+}
+
+#originBtn,
+#scaleBtn{
+    background:#f2f2f2;
+}
+
+#originBtn:hover,
+#scaleBtn:hover{
+    background:#dddddd;
+}
+
+/* ---------- Upload ---------- */
+
+.uploadLabel{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+input[type=file]{
+    font-size:14px;
+}
+
+/* ---------- Select ---------- */
+
+select{
+    padding:10px 16px;
+    border-radius:8px;
+    border:2px solid #333;
+    font-size:15px;
+    min-width:340px;
+    background:white;
+}
+
+/* ---------- Status ---------- */
+
+.status{
+    text-align:center;
+    font-weight:bold;
+    color:#d32f2f;
+    margin-bottom:15px;
+}
+
+/* ---------- Video ---------- */
+
+.videoSection{
+    display:flex;
+    justify-content:center;
+    margin-bottom:20px;
+}
+
+.videoWrapper{
+    position:relative;
+    display:inline-block;
+}
+
+video{
+    display:block;
+    background:black;
+    max-width:700px;
+    width:100%;
+    border:2px solid #222;
+}
+
+#overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    pointer-events:auto;
+}
+
+/* ---------- Playback ---------- */
+
+.playback{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+#frameInfo,
+#timeInfo{
+    font-weight:bold;
+}
+
+/* ---------- Graph ---------- */
+
+#graphCanvas{
+    width:100%;
+    height:420px;
+}
+
+/* ---------- Table ---------- */
+
+.tableContainer{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#1976d2;
+    color:white;
+}
+
+th,
+td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+tbody tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+tbody tr:hover{
+    background:#e8f0fe;
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+    text-align:center;
+    color:#777;
+    padding:30px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:900px){
+
+.controls{
+    flex-direction:column;
+}
+
+.row{
+    flex-direction:column;
+}
+
+select{
+    width:100%;
+    min-width:0;
+}
+
+button{
+    width:100%;
+}
+
+.playback{
+    flex-direction:column;
+}
+
+video{
+    max-width:100%;
+}
+
+}
