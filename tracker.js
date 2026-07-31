@@ -323,4 +323,6 @@ function clearTrackingData(){
 
     updateTable();
 
+    clearGraph();
+
 }
