@@ -18,6 +18,7 @@ const resetBtn = document.getElementById("resetBtn");
 const playPauseBtn = document.getElementById("playPause");
 const prevFrameBtn = document.getElementById("prevFrame");
 const nextFrameBtn = document.getElementById("nextFrame");
+const exportBtn = document.getElementById("exportBtn");
 
 const frameInfo = document.getElementById("frameInfo");
 const timeInfo = document.getElementById("timeInfo");
@@ -191,5 +192,10 @@ prevFrameBtn.onclick = function(){
 graphType.onchange = function(){
 
     updateGraph();
+
+};
+exportBtn.onclick = function(){
+
+    exportCSV();
 
 };
